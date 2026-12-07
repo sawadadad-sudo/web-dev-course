@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформление заказа — ФармаМаркет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pg">
+    <header>
+        <h1>«ФармаМаркет»</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="cart.html">Корзина</a>
+            <a href="profile.html">Личный кабинет</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Оформление заказа</h2>
+        <form id="checkout-form" class="two">
+            <div>
+                <div class="card">
+                    <h3 class="card-title">Способ получения</h3>
+                    <label class="opt"><input type="radio" name="delivery" value="pickup" checked> Самовывоз</label>
+                    <label class="opt"><input type="radio" name="delivery" value="courier"> Доставка курьером</label>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Загрузка рецепта</h3>
+                    <label class="drop">
+                        <span class="ico">⬇</span>
+                        <span id="file-name">Для загрузки файлов перетащите их сюда.</span>
+                        <input type="file" id="recipe" name="recipe" accept="image/*">
+                    </label>
+                </div>
+            </div>
+            <div class="card pay">
+                <h3 class="card-title" style="text-align:center">Оплата</h3>
+                <input type="text" id="card" name="card" placeholder="Номер карты" aria-label="Номер карты">
+                <div class="row2">
+                    <input type="text" id="expiry" name="expiry" placeholder="Срок (ММ/ГГ)" aria-label="Срок">
+                    <input type="password" id="cvv" name="cvv" maxlength="3" placeholder="CVV" aria-label="CVV">
+                </div>
+                <input type="email" id="email" name="email" placeholder="Email для связи" aria-label="Email">
+                <input type="tel" id="phone" name="phone" placeholder="Номер телефона" aria-label="Телефон">
+                <button type="submit" class="btn green">Оплатить <span id="checkout-total">0</span> ₽</button>
+            </div>
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

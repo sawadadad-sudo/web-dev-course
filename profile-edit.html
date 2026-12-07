@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование профиля — ФармаМаркет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pg">
+    <header>
+        <h1>«ФармаМаркет»</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="profile.html">Личный кабинет</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Редактирование профиля</h2>
+        <form id="edit-profile-form">
+            <label for="edit-name">Имя:</label>
+            <input type="text" id="edit-name" name="name" required>
+
+            <label for="edit-phone">Телефон:</label>
+            <input type="tel" id="edit-phone" name="phone" required>
+
+            <button type="submit">Сохранить</button>
+            <a href="profile.html" class="btn" style="margin-top: 10px; display: block; text-align: center;">Назад</a>
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

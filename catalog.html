@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ФармаМаркет — Каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pg">
+    <header>
+        <h1>«ФармаМаркет»</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="cart.html">Корзина</a>
+            <a href="profile.html">Личный кабинет</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Каталог товаров</h2>
+        
+        <!-- Панель поиска и сортировки -->
+        <div style="display: flex; gap: 20px; padding: 0 40px; margin-bottom: 20px; align-items: center;">
+            <input type="text" id="search-input" placeholder="Поиск по названию..." style="padding: 10px; border: 1px solid #D1D8E0; border-radius: 6px; width: 300px;">
+            <select id="sort-select" style="padding: 10px; border: 1px solid #D1D8E0; border-radius: 6px;">
+                <option value="default">По умолчанию</option>
+                <option value="cheap">Сначала дешевле</option>
+                <option value="expensive">Сначала дороже</option>
+            </select>
+        </div>
+
+        <div class="catalog-layout">
+            <aside>
+                <h3>Категория</h3>
+                <form id="filter-form">
+                    <label><input type="checkbox" class="filter-cat" value="pain"> Обезболивающие</label>
+                    <label><input type="checkbox" class="filter-cat" value="antibiotics"> Антибиотики</label>
+                    <label><input type="checkbox" class="filter-cat" value="vitamins"> Витамины</label>
+                    <label><input type="checkbox" class="filter-cat" value="immunity"> Для иммунитета</label>
+                    <h3>Цена</h3>
+                    <label>От: <input type="number" id="price-min" placeholder="0"></label>
+                    <label>До: <input type="number" id="price-max" placeholder="9999"></label>
+                    <button type="button" id="apply-filters">Применить</button>
+                </form>
+            </aside>
+            
+            <section class="product-grid" id="product-grid">
+                <!-- Карточки добавляются через script.js -->
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет — ФармаМаркет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pg">
+    <header>
+        <h1>«ФармаМаркет»</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="cart.html">Корзина</a>
+            <a href="profile.html">Личный кабинет</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Личный кабинет</h2>
+        <div class="two">
+            <div class="card user">
+                <!-- Аватар оставляем как был -->
+                <svg class="avatar" viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="350" fill="#E0E0E0"/><circle cx="200" cy="150" r="75" fill="#fff"/><path d="M85 350a115 100 0 0 1 230 0z" fill="#fff"/></svg>
+                <!-- Добавили id для JS -->
+                <p>ФИО: <span id="user-name">Иванов Иван Иванович</span></p>
+                <p>Телефон: <span id="user-phone">+7 (999) 123-45-67</span></p>
+            </div>
+            <div class="side">
+                <a class="btn" href="profile-edit.html">Редактировать профиль</a>
+                <h3>История заказов</h3>
+                <div class="orders" id="orders-list">
+                    <!-- Сюда JS будет добавлять заказы -->
+                </div>
+                <a class="btn red" href="login.html">Выйти</a>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ФармаМаркет — Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+    <header>
+        <h1>«ФармаМаркет»</h1>
+        <nav>
+            <a href="cart.html">Корзина</a>
+            <a href="profile.html">Личный кабинет</a>
+        </nav>
+    </header>
+
+    <form action="catalog.html" method="get" id="main-search-form" style="position: relative;">
+        <label for="search">Поиск лекарств:</label>
+        <input type="text" id="search" name="q" placeholder="Введите название" autocomplete="off">
+        <button type="submit">Поиск</button>
+        <!-- Контейнер для подсказок -->
+        <div id="search-suggestions" class="search-suggestions"></div>
+    </form>
+
+    <main>
+        <h2>Товары со скидкой</h2>
+        <div class="grid">
+            <article>
+                <img src="img/atarax.png" alt="Атаракс">
+                <h3><a href="product.html?id=1">Атаракс 25 мг</a> <span class="price">450 ₽</span></h3>
+                <button type="button" onclick="addToCart('Атаракс', 450)">В корзину</button>
+            </article>
+            <article>
+                <img src="img/ciprofloxacin.png" alt="Ципрофлоксацин">
+                <h3><a href="product.html?id=2">Ципрофлоксацин 500 мг</a> <span class="price">320 ₽</span></h3>
+                <button type="button" onclick="addToCart('Ципрофлоксацин', 320)">В корзину</button>
+            </article>
+            <article>
+                <img src="img/dexonal.png" alt="Дексонал">
+                <h3><a href="product.html?id=3">Дексонал 25 мг</a> <span class="price">280 ₽</span></h3>
+                <button type="button" onclick="addToCart('Дексонал', 280)">В корзину</button>
+            </article>
+            <article>
+                <img src="img/mexidel.png" alt="Мексидол">
+                <h3><a href="product.html?id=4">Мексидол 125 мг</a> <span class="price">390 ₽</span></h3>
+                <button type="button" onclick="addToCart('Мексидол', 390)">В корзину</button>
+            </article>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

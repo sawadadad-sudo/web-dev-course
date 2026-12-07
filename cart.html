@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина — ФармаМаркет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pg">
+    <header>
+        <h1>«ФармаМаркет»</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="cart.html">Корзина</a>
+            <a href="profile.html">Личный кабинет</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Корзина</h2>
+        <div class="cart-layout">
+            <div>
+                <p id="empty-message">Ваша корзина пуста.</p>
+                <div id="cart-items"></div>
+            </div>
+            <div class="card summary">
+                <div class="sum-row">Цена без скидки: <span><b id="cart-raw">0</b> ₽</span></div>
+                <div class="sum-row">Скидка: <span>0%</span></div>
+                <div class="sum-row">Итого: <span><b id="cart-total">0</b> ₽</span></div>
+                <a class="btn" href="checkout.html">Оформить заказ</a>
+            </div>
+        </div>
+    </main>
+    <div id="popup" class="popup"><div class="box"><p id="popup-text"></p><button type="button" class="btn green" onclick="closePopup()">ОК</button></div></div>
+    <script>
+        function showPopup(t){document.getElementById("popup-text").textContent=t;document.getElementById("popup").style.display="flex";}
+        function closePopup(){document.getElementById("popup").style.display="none";}
+        document.getElementById("popup").addEventListener("click",function(e){if(e.target===this)closePopup();});
+        const IMG = {"Атаракс":"atarax","Ципрофлоксацин":"ciprofloxacin","Дексонал":"dexonal","Мексидол":"mexidel"};
+        const load = () => JSON.parse(localStorage.getItem("cart")) || [];
+        const save = c => localStorage.setItem("cart", JSON.stringify(c));
+
+        function render() {
+            const cart = load();
+            let total = 0;
+            document.getElementById("empty-message").style.display = cart.length ? "none" : "block";
+            document.getElementById("cart-items").innerHTML = cart.map((it, i) => {
+                const sum = it.price * it.quantity;
+                total += sum;
+                const img = IMG[it.name.split(" (")[0]] || "atarax";
+                return `<div class="item">
+                    <div><img src="img/${img}.png" alt="${it.name}"><span class="nm">${it.name}</span></div>
+                    <div>
+                        <div class="field">Количество: <input type="number" min="1" value="${it.quantity}" onchange="updateQuantity(${i}, this.value)"></div>
+                        <div class="field">Цена: <span>${sum} ₽</span></div>
+                        <button type="button" class="btn red" onclick="removeFromCart(${i})">Удалить</button>
+                    </div>
+                </div>`;
+            }).join("");
+            document.getElementById("cart-raw").textContent = total;
+            document.getElementById("cart-total").textContent = total;
+        }
+        function updateQuantity(i, v) {
+            const cart = load();
+            cart[i].quantity = Math.max(1, parseInt(v) || 1);
+            save(cart); render();
+        }
+        function removeFromCart(i) {
+            const cart = load();
+            cart.splice(i, 1);
+            save(cart); render();
+            showPopup("Товар удалён из корзины.");
+        }
+        render();
+    </script>
+</body>
+</html>
