@@ -1,0 +1,9 @@
+# Перенесите нужные строки в .env рядом с compose.yaml
+# Существующий ADMIN_PASSWORD сохраните. Для нового задайте не менее 2 символов.
+# ADMIN_PASSWORD=
+HOTLINE_PHONE=+79999999999
+SMTP_HOST=
+SMTP_PORT=465
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM=
